@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from urllib.request import urlopen
+from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "https://cybersecelite.com"
@@ -16,8 +16,13 @@ args = parser.parse_args()
 def read_artifact(route):
     if args.frontend:
         return (args.frontend / route.lstrip("/")).read_bytes()
-    with urlopen(HUB + route, timeout=30) as response:
-        return response.read()
+    return check_output([
+        "curl", "--fail", "--silent", "--show-error", "--location",
+        "--proto", "=https", "--proto-redir", "=https", "--max-time", "30",
+        "--retry", "2", "--user-agent",
+        "CyberSecElite-Hub-Parity/1.0 (+https://github.com/diorjuraev/cybersecelite-detections)",
+        HUB + route,
+    ])
 
 
 index = json.loads(read_artifact("/intelligence/detections.json"))
