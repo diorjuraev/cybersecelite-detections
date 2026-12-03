@@ -1,7 +1,7 @@
 # CyberSecElite detections
 
 Detection engineering published by **[CyberSecElite, LLC](https://cybersecelite.com)**,
-written by **Diyorbek Juraev**. This repository holds Sentinel KQL and Splunk searches, hunts, offline
+written by **Diyorbek Juraev**. This repository holds Defender XDR KQL, Sentinel KQL and Splunk searches, hunts, offline
 tests and the research behind them, focused on vulnerabilities that are being exploited
 in the wild. Each pack is also published, with its trust state and validation ledger, in
 the [CyberSecElite Intelligence hub](https://cybersecelite.com/intelligence/).
@@ -11,6 +11,8 @@ the [CyberSecElite Intelligence hub](https://cybersecelite.com/intelligence/).
 | [php2shell](php2shell/) | PHP runtime RCE: CVE-2026-109618 and CVE-2026-109619 (CISA KEV, added 2026-10-26) | 1.0 (2026-11-06) | Experimental | [Advisory](https://cybersecelite.com/intelligence/use-cases/php2shell-php-runtime-rce/) |
 
 | [DNS tunneling and TXT-heavy queries](dns-tunneling-txt-heavy-queries/) | DNS volume and long-label fan-out in Splunk and Sentinel | 2026-12-03 | AI Generated | [Use case](https://cybersecelite.com/intelligence/use-cases/dns-tunneling-txt-heavy-queries/) |
+| [GeoServer](geoserver-november-2026-kev/) | CVE-2026-120705 and CVE-2026-129243 exposure inventory and Java child-shell triage | 2026-12-03 | AI Generated | [Hub advisory](https://cybersecelite.com/intelligence/use-cases/geoserver-november-2026-kev/) |
+| [TYPO3 core](typo3-core-upload-disclosure/) | CVE-2026-125160 deployed package inventory | 2026-12-03 | AI Generated | [Hub advisory](https://cybersecelite.com/intelligence/use-cases/typo3-core-upload-disclosure/) |
 
 ## Keeping the catalogs in sync
 

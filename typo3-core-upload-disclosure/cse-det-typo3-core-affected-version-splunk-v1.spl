@@ -1,0 +1,9 @@
+| inputlookup typo3_deployed_packages.csv
+| where package="typo3/cms-core" AND isnotnull(asset) AND isnotnull(deployment)
+| rex field=version "^v?(?<major>[0-9]+)[.](?<minor>[0-9]+)[.](?<patch>[0-9]+)$"
+| eval major=tonumber(major), minor=tonumber(minor), patch=tonumber(patch)
+| eval fixed_minor=case(major=10,4,major=11,5,major=12,4,major=13,4,major=14,3),
+       fixed_patch=case(major=10,63,major=11,57,major=12,52,major=13,40,major=14,12)
+| where isnotnull(fixed_minor) AND (minor<fixed_minor OR (minor=fixed_minor AND patch<fixed_patch))
+| eval cve="CVE-2026-125160"
+| table asset deployment package version cve

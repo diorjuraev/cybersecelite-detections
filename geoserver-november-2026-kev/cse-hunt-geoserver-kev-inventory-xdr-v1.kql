@@ -1,0 +1,4 @@
+DeviceTvmSoftwareVulnerabilities
+| where CveId in~ ("CVE-2026-120705", "CVE-2026-129243")
+| distinct DeviceId, DeviceName, SoftwareVendor, SoftwareName, SoftwareVersion, CveId
+| order by DeviceName asc, CveId asc
