@@ -1,43 +1,39 @@
 # CyberSecElite detections
 
-Detection engineering published by **[CyberSecElite, LLC](https://cybersecelite.com)**,
-written by **Diyorbek Juraev**. This repository holds Defender XDR KQL, Sentinel KQL and Splunk searches, hunts, offline
-tests and the research behind them, focused on vulnerabilities that are being exploited
-in the wild. Each pack is also published, with its trust state and validation ledger, in
-the [CyberSecElite Intelligence hub](https://cybersecelite.com/intelligence/).
+CyberSecElite, LLC publishes detection and hunting queries for Splunk, Microsoft Sentinel and Microsoft Defender XDR. Maintained by Diyorbek Juraev, this repository is the GitHub source for the rule downloads in the [CyberSecElite Intelligence Hub](https://cybersecelite.com/intelligence/detections/).
 
-| Pack | Covers | Version | Status | On cybersecelite.com |
-|---|---|---|---|---|
-| [php2shell](php2shell/) | PHP runtime RCE: CVE-2026-109618 and CVE-2026-109619 (CISA KEV, added 2026-10-26) | 1.0 (2026-11-06) | Experimental | [Advisory](https://cybersecelite.com/intelligence/use-cases/php2shell-php-runtime-rce/) |
+## Choose a pack
 
-| [DNS tunneling and TXT-heavy queries](dns-tunneling-txt-heavy-queries/) | DNS volume and long-label fan-out in Splunk and Sentinel | 2026-12-03 | AI Generated | [Use case](https://cybersecelite.com/intelligence/use-cases/dns-tunneling-txt-heavy-queries/) |
-| [GeoServer](geoserver-november-2026-kev/) | CVE-2026-120705 and CVE-2026-129243 exposure inventory and Java child-shell triage | 2026-12-03 | AI Generated | [Hub advisory](https://cybersecelite.com/intelligence/use-cases/geoserver-november-2026-kev/) |
-| [TYPO3 core](typo3-core-upload-disclosure/) | CVE-2026-125160 deployed package inventory | 2026-12-03 | AI Generated | [Hub advisory](https://cybersecelite.com/intelligence/use-cases/typo3-core-upload-disclosure/) |
+| Pack | Platform | Rules | When to use it |
+| --- | --- | ---: | --- |
+| [PHP2Shell](php2shell/) | Splunk | 3 | Investigate PHP request-startup memory errors and shells launched by web workers in the context of CVE-2026-109618 and CVE-2026-109619. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/php2shell-php-runtime-rce/) |
+| [DNS tunneling and TXT-heavy queries](dns-tunneling-txt-heavy-queries/) | Sentinel and Splunk | 4 | Hunt for unusually long DNS names, high TXT volume, or bursts of distinct long labels from one client. [Hub use case](https://cybersecelite.com/intelligence/use-cases/dns-tunneling-txt-heavy-queries/) |
+| [GeoServer](geoserver-november-2026-kev/) | Defender XDR | 2 | Find devices assessed for CVE-2026-120705 or CVE-2026-129243, or investigate shells launched by a Java process associated with GeoServer. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/geoserver-november-2026-kev/) |
+| [TYPO3 core](typo3-core-upload-disclosure/) | Splunk | 1 | Compare deployed Composer package versions with the affected ranges for CVE-2026-125160. Requires a current deployment inventory lookup. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/typo3-core-upload-disclosure/) |
 
-## Keeping the catalogs in sync
+Start with the pack README for the required telemetry, setup and false positives. Download a tagged revision for repeatable investigations. [GitHub Releases](https://github.com/diorjuraev/cybersecelite-detections/releases)
 
-Author changes in the frontend intelligence catalog and rebuild the hub. Copy the generated downloads into their repository pack, keeping the same filenames and any upstream license notices. Before publishing, run `python3 scripts/check-hub.py --frontend /path/to/cybersecelite-frontend`. After deployment, run `python3 scripts/check-hub.py` to compare every rule against the public downloads. The daily GitHub Actions check reports missing, extra or changed files.
+## Validation and tuning
 
-## Conventions
+The hub labels all ten rules **AI Generated**. The PHP2Shell pack also uses **Experimental** for its Splunk searches. Its offline tests read the shipped expressions and check their behavior against sample events. The TYPO3 tests exercise affected and fixed versions across five release branches. Live SIEM execution and environment-specific tuning remain unverified. [Hub validation ledger](https://cybersecelite.com/intelligence/validation/)
 
-- **Status.** *Experimental* means the logic passes offline tests and every claim has
-  been checked against primary sources, but the searches have not yet been run in a
-  Splunk instance. *Production* means they have been run there and tuned.
-- **Every claim is sourced.** Each pack links the vendor advisory, the CVE and KEV
-  record, and any vendor or source-code evidence for the log strings it relies on.
-- **Tests read the shipped files.** Each pack's offline test pulls its regexes straight
-  from the `.spl` files and the README's copy-paste Splunk tests, so they cannot drift
-  apart unnoticed.
-- **How packs are prepared.** Drafts are written with AI assistance, then verified by
-  the author against the cited sources before release. Each pack's README says what was
-  and was not validated. On cybersecelite.com, these packs carry the "AI Generated"
-  trust label until recorded validation or a named analyst review supports a higher one.
+## Contributing rules
+
+1. Update the frontend intelligence catalog and rebuild the hub downloads.
+2. Copy each generated rule into its pack with the same filename. Update the pack README and the [rule license inventory](rule-licenses.csv). Include the applicable upstream notice for imported content.
+3. Check the licenses and compare all files with the generated frontend checkout before opening the release PRs.
+
+```sh
+python3 scripts/check-licenses.py
+python3 scripts/check-hub.py --frontend /path/to/cybersecelite-frontend
+```
+
+After deployment, run `python3 scripts/check-hub.py` to compare the repository with the public hub. The scheduled check reports missing, extra or changed files. [Parity workflow](https://github.com/diorjuraev/cybersecelite-detections/actions/workflows/hub-parity.yml)
 
 ## Reporting issues
 
-Open an issue with the pack name, your Splunk version, and (redacted) sample events.
-Field results from real environments are especially welcome.
+For tuning feedback, open an issue with the rule ID, platform version and a redacted or synthetic event. Report suspected credentials, unsafe behavior or publication weaknesses privately through the [security policy](SECURITY.md).
 
-## License
+## Licensing
 
-CyberSecElite licenses its original material under [Apache License 2.0](LICENSE). Two DNS rules derived from Threat Atlas retain the [upstream MIT license and copyright notice](dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas). The [rule license inventory](rule-licenses.csv) identifies the applicable license, notice and source for each downloadable rule. Include the applicable notices when redistributing the files. See [NOTICE](NOTICE).
+CyberSecElite licenses its original material under [Apache License 2.0](LICENSE). Two DNS queries derived from Threat Atlas retain their [MIT license and copyright notice](dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas). The [rule license inventory](rule-licenses.csv) identifies the license, source and notice for each download. Preserve the applicable notices when redistributing files. [NOTICE](NOTICE)
