@@ -45,6 +45,7 @@ jobs:
         run: |
           perl php2shell/tests/check_regex.pl
           python3 typo3-core-upload-disclosure/tests/test_version_bounds.py
+          python3 drupal-core-installer-kev/tests/test_versions.py
 
   dependency-review:
     if: github.event_name == 'pull_request'
