@@ -10,12 +10,13 @@ CyberSecElite, LLC publishes detection and hunting queries for Splunk, Microsoft
 | [DNS tunneling and TXT-heavy queries](dns-tunneling-txt-heavy-queries/) | Sentinel and Splunk | 4 | Hunt for unusually long DNS names, high TXT volume, or bursts of distinct long labels from one client. [Hub use case](https://cybersecelite.com/intelligence/use-cases/dns-tunneling-txt-heavy-queries/) |
 | [GeoServer](geoserver-november-2026-kev/) | Defender XDR | 2 | Find devices assessed for CVE-2026-120705 or CVE-2026-129243, or investigate shells launched by a Java process associated with GeoServer. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/geoserver-november-2026-kev/) |
 | [TYPO3 core](typo3-core-upload-disclosure/) | Splunk | 1 | Compare deployed Composer package versions with the affected ranges for CVE-2026-125160. Requires a current deployment inventory lookup. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/typo3-core-upload-disclosure/) |
+| [Drupal core installer](drupal-core-installer-kev/) | Splunk and Defender XDR | 3 | Check deployed versions for CVE-2026-132165 and CVE-2026-136716, or review historical installer access on known Drupal sites. [Hub advisory](https://cybersecelite.com/intelligence/use-cases/drupal-core-installer-kev/) |
 
 Start with the pack README for the required telemetry, setup and false positives. Download a tagged revision for repeatable investigations. [GitHub Releases](https://github.com/diorjuraev/cybersecelite-detections/releases)
 
 ## Validation and tuning
 
-The hub labels all ten rules **AI Generated**. The PHP2Shell pack also uses **Experimental** for its Splunk searches. Its offline tests read the shipped expressions and check their behavior against sample events. The TYPO3 tests exercise affected and fixed versions across five release branches. Live SIEM execution and environment-specific tuning remain unverified. [Hub validation ledger](https://cybersecelite.com/intelligence/validation/)
+The hub labels all thirteen rules **AI Generated**. The PHP2Shell pack also uses **Experimental** for its Splunk searches. Its offline tests read the shipped expressions and check their behavior against sample events. The TYPO3 tests exercise affected and fixed versions across five release branches. Live SIEM execution and environment-specific tuning remain unverified. [Hub validation ledger](https://cybersecelite.com/intelligence/validation/)
 
 ## Contributing rules
 

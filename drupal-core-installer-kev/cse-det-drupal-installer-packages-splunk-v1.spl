@@ -1,0 +1,10 @@
+| inputlookup drupal_deployed_packages.csv
+| where package="drupal/core" AND isnotnull(asset) AND isnotnull(deployment)
+| rex field=version "^v?(?<major>[0-9]+)[.](?<minor>[0-9]+)[.](?<patch>[0-9]+)$"
+| eval major=tonumber(major), minor=tonumber(minor), patch=tonumber(patch)
+| eval first_fix=case(major=10 AND minor=6,22,major=11 AND minor=3,22,major=11 AND minor=4,13)
+| eval older_branch=if((major>=1 AND major<10) OR (major=10 AND minor<6) OR (major=11 AND minor<3),1,0)
+| eval cve=mvappend(if(older_branch=1 OR patch<first_fix,"CVE-2026-132165",null()),if(older_branch=1 OR patch<first_fix+1,"CVE-2026-136716",null()))
+| mvexpand cve
+| where isnotnull(cve)
+| table asset deployment version cve

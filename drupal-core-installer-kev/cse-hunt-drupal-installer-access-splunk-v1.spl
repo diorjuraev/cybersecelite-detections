@@ -1,0 +1,9 @@
+| tstats count min(_time) AS first_seen max(_time) AS last_seen from datamodel=Web.Web
+    where Web.url="*/core/install.php*" by Web.src Web.dest Web.url Web.status
+| rename Web.src AS src Web.dest AS dest Web.url AS url Web.status AS status
+| eval path=mvindex(split(url,"?"),0)
+| where match(path,"/core/install[.]php$")
+| lookup drupal_sites.csv dest OUTPUT deployment
+| where isnotnull(deployment)
+| stats sum(count) AS requests min(first_seen) AS first_seen max(last_seen) AS last_seen values(status) AS statuses by src dest deployment
+| sort - requests

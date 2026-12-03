@@ -9,3 +9,6 @@ php2shell/cse-det-php2shell-request-startup-oom-splunk-v1.spl,Apache-2.0,LICENSE
 php2shell/cse-hunt-php2shell-patched-hard-limit-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
 php2shell/cse-hunt-php2shell-web-worker-child-shell-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
 typo3-core-upload-disclosure/cse-det-typo3-core-affected-version-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+drupal-core-installer-kev/cse-det-drupal-installer-packages-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+drupal-core-installer-kev/cse-hunt-drupal-installer-access-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+drupal-core-installer-kev/cse-hunt-drupal-installer-kev-xdr-v1.kql,Apache-2.0,LICENSE,CyberSecElite
