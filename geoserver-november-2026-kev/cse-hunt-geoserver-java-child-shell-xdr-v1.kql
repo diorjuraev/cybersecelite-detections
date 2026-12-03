@@ -1,0 +1,7 @@
+DeviceProcessEvents
+| where Timestamp >= ago(24h) and ActionType == "ProcessCreated"
+| where InitiatingProcessFileName in~ ("java", "java.exe", "javaw.exe")
+| where InitiatingProcessCommandLine contains "geoserver"
+| where FileName in~ ("sh", "bash", "dash", "zsh", "cmd.exe", "powershell.exe", "pwsh", "pwsh.exe")
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessId, InitiatingProcessCommandLine
+| order by Timestamp desc
