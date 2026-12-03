@@ -1,0 +1,11 @@
+| tstats `summariesonly` count from datamodel=Network_Resolution.DNS
+    where DNS.message_type="QUERY"
+    by DNS.src, DNS.query
+| `drop_dm_object_name(DNS)`
+| eval qlen=len(query)
+| where qlen > 50
+| rex field=query "(?<second_level_domain>[\w-]+\.[\w-]+)$"
+| stats sum(count) AS qcount, dc(query) AS unique_subs, max(qlen) AS max_label
+    by src, second_level_domain
+| where qcount > 100 AND unique_subs > 20
+| sort - qcount

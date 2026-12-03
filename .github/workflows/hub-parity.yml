@@ -1,0 +1,16 @@
+name: Check public hub parity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 7 * * *'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-hub.py
