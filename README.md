@@ -40,5 +40,4 @@ Field results from real environments are especially welcome.
 
 ## License
 
-Copyright 2026 CyberSecElite, LLC. Licensed under the [Apache License 2.0](LICENSE);
-see [NOTICE](NOTICE).
+CyberSecElite licenses its original material under [Apache License 2.0](LICENSE). Two DNS rules derived from Threat Atlas retain the [upstream MIT license and copyright notice](dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas). The [rule license inventory](rule-licenses.csv) identifies the applicable license, notice and source for each downloadable rule. Include the applicable notices when redistributing the files. See [NOTICE](NOTICE).

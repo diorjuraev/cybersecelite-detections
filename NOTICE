@@ -3,3 +3,8 @@ Copyright 2026 CyberSecElite, LLC (https://cybersecelite.com)
 
 This product includes detection content and research written by Diyorbek Juraev
 for CyberSecElite, LLC.
+
+The Sentinel and Splunk cse-det-dns-tunnel rules in dns-tunneling-txt-heavy-queries/
+include content from Threat Atlas, copyright (c) 2026 Threat Atlas.
+Their MIT license is reproduced in dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas.
+See rule-licenses.csv for the individual filenames and source revision.

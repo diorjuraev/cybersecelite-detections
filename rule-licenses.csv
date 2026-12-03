@@ -1,0 +1,11 @@
+path,spdx,notice,source
+dns-tunneling-txt-heavy-queries/cse-det-dns-tunnel-sentinel-v1.kql,MIT,dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas,https://github.com/Virtualhaggis/usecaseintel/blob/5740cbb152d11388a3815aaf9ede6af70638b5c8/use_cases/c2/UC_DNS_TUNNEL.yml
+dns-tunneling-txt-heavy-queries/cse-det-dns-tunnel-splunk-v1.spl,MIT,dns-tunneling-txt-heavy-queries/LICENSE-Threat-Atlas,https://github.com/Virtualhaggis/usecaseintel/blob/5740cbb152d11388a3815aaf9ede6af70638b5c8/use_cases/c2/UC_DNS_TUNNEL.yml
+dns-tunneling-txt-heavy-queries/cse-hunt-dns-txt-fanout-sentinel-v1.kql,Apache-2.0,LICENSE,CyberSecElite
+dns-tunneling-txt-heavy-queries/cse-hunt-dns-txt-fanout-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+geoserver-november-2026-kev/cse-hunt-geoserver-java-child-shell-xdr-v1.kql,Apache-2.0,LICENSE,CyberSecElite
+geoserver-november-2026-kev/cse-hunt-geoserver-kev-inventory-xdr-v1.kql,Apache-2.0,LICENSE,CyberSecElite
+php2shell/cse-det-php2shell-request-startup-oom-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+php2shell/cse-hunt-php2shell-patched-hard-limit-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+php2shell/cse-hunt-php2shell-web-worker-child-shell-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
+typo3-core-upload-disclosure/cse-det-typo3-core-affected-version-splunk-v1.spl,Apache-2.0,LICENSE,CyberSecElite
