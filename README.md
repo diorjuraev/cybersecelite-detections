@@ -1,7 +1,7 @@
 # CyberSecElite detections
 
 Detection engineering published by **[CyberSecElite, LLC](https://cybersecelite.com)**,
-written by **Diyorbek Juraev**. This repository holds Splunk searches, hunts, offline
+written by **Diyorbek Juraev**. This repository holds Sentinel KQL and Splunk searches, hunts, offline
 tests and the research behind them, focused on vulnerabilities that are being exploited
 in the wild. Each pack is also published, with its trust state and validation ledger, in
 the [CyberSecElite Intelligence hub](https://cybersecelite.com/intelligence/).
@@ -9,6 +9,12 @@ the [CyberSecElite Intelligence hub](https://cybersecelite.com/intelligence/).
 | Pack | Covers | Version | Status | On cybersecelite.com |
 |---|---|---|---|---|
 | [php2shell](php2shell/) | PHP runtime RCE: CVE-2026-109618 and CVE-2026-109619 (CISA KEV, added 2026-10-26) | 1.0 (2026-11-06) | Experimental | [Advisory](https://cybersecelite.com/intelligence/use-cases/php2shell-php-runtime-rce/) |
+
+| [DNS tunneling and TXT-heavy queries](dns-tunneling-txt-heavy-queries/) | DNS volume and long-label fan-out in Splunk and Sentinel | 2026-12-03 | AI Generated | [Use case](https://cybersecelite.com/intelligence/use-cases/dns-tunneling-txt-heavy-queries/) |
+
+## Keeping the catalogs in sync
+
+Author changes in the frontend intelligence catalog and rebuild the hub. Copy the generated downloads into their repository pack, keeping the same filenames and any upstream license notices. Before publishing, run `python3 scripts/check-hub.py --frontend /path/to/cybersecelite-frontend`. After deployment, run `python3 scripts/check-hub.py` to compare every rule against the public downloads. The daily GitHub Actions check reports missing, extra or changed files.
 
 ## Conventions
 

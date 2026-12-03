@@ -1,0 +1,10 @@
+| tstats count from datamodel=Network_Resolution.DNS
+    where DNS.message_type="QUERY" DNS.record_type="TXT"
+    by _time span=10m DNS.src DNS.query
+| rename DNS.src AS src DNS.query AS query
+| eval query=lower(rtrim(query,"."))
+| rex field=query "^(?<label>[^.]+)\.(?<parent>[^.]+\..+)$"
+| where len(label)>=32
+| stats sum(count) AS requests dc(label) AS distinct_labels BY _time src parent
+| where requests>=40 AND distinct_labels>=20
+| sort - distinct_labels

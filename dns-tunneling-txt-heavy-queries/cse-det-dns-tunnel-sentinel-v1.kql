@@ -1,0 +1,7 @@
+ImDnsActivity
+| where TimeGenerated > ago(24h)
+| where DnsQueryTypeName == "TXT"
+| summarize Queries = count(), DistinctNames = dcount(DnsQuery)
+    by SrcIpAddr, bin(TimeGenerated, 5m)
+| where Queries > 200
+| order by Queries desc

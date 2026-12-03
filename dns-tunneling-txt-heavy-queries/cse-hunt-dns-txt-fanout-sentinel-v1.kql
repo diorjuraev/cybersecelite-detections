@@ -1,0 +1,9 @@
+ImDnsActivity
+| where TimeGenerated >= ago(1h)
+| where DnsQueryTypeName =~ "TXT" and isnotempty(SrcIpAddr)
+| extend query = tolower(trim_end(@"\.$", DnsQuery))
+| extend label = extract(@"^([^.]+)\.", 1, query), parent = extract(@"^[^.]+\.([^.]+\..+)$", 1, query)
+| where strlen(label) >= 32 and isnotempty(parent)
+| summarize requests = sum(coalesce(EventCount, 1)), distinct_labels = dcount(label) by bin(TimeGenerated, 10m), SrcIpAddr, parent
+| where requests >= 40 and distinct_labels >= 20
+| order by distinct_labels desc
